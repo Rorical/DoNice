@@ -1,0 +1,43 @@
+{
+  "name": "donice-evaluator",
+  "version": "0.1.0",
+  "description": "OpenCode plugin: lock an agent into a milestone-based target with deterministic + LLM evaluators and a steering loop.",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "agent",
+    "evaluator",
+    "milestones",
+    "llm"
+  ],
+  "homepage": "https://github.com/Rorical/DoNice#readme",
+  "bugs": {
+    "url": "https://github.com/Rorical/DoNice/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rorical/DoNice.git"
+  },
+  "license": "MIT",
+  "author": "Rorical",
+  "type": "module",
+  "main": "index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": [
+    "index.ts",
+    "commands",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@opencode-ai/plugin": "*"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "*"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Build and document a small CLI greeter in Python",
+  "description": "Ship a single-file Python CLI named `greet.py` plus a README section that documents it. Stdlib only, no third-party deps.",
+  "evaluatorModel": {
+    "providerID": "anthropic",
+    "modelID": "claude-sonnet-4-20250514"
+  },
+  "enableDeterministic": true,
+  "enableLLM": true,
+  "maxSteerIterations": 25,
+  "steerCooldownMs": 4000,
+  "milestones": [
+    {
+      "id": "m1-cli",
+      "title": "CLI behavior",
+      "description": "Create `greet.py` at the project root. It must accept a `--name` flag (defaulting to \"world\") and print exactly `Hello, <name>!` followed by a newline. The script must exit with code 0 on success and code 2 if `--name` is given an empty string.",
+      "tests": [
+        "10-cli-script-exists.sh",
+        "11-cli-default-output.sh",
+        "12-cli-named-output.sh",
+        "13-cli-empty-name-exit-code.sh"
+      ],
+      "rubric": "milestones/m1-cli.md"
+    },
+    {
+      "id": "m2-readme",
+      "title": "README documentation",
+      "description": "Document `greet.py` in the project README. Add a new section that begins with the heading `## greet.py` (exactly that text on its own line) and explains how to invoke the script, including the meaning of `--name` and its default.",
+      "tests": ["20-readme-section.sh"],
+      "rubric": "milestones/m2-readme.md"
+    }
+  ]
+}

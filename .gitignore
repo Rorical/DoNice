@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.DS_Store
+
+# Auto-generated when the plugin first loads in this repo. Source of truth
+# is /commands at the repo root.
+.opencode/commands/
+
+# Active dev target — copy from examples/<name>/ to test the plugin
+# end-to-end in this repo. Not committed so the repo doesn't ship an
+# active answer key.
+.opencode/donice-target/

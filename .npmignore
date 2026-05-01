@@ -1,0 +1,12 @@
+.opencode/
+examples/
+.git/
+.github/
+.gitattributes
+.gitignore
+.npmignore
+node_modules/
+*.log
+
+# the files allowlist in package.json is the real source of truth — this
+# is a defensive net for anything that slips through.
