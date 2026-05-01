@@ -27,7 +27,13 @@ You define a final goal split into ordered **milestones**. The plugin then:
 
 ## Install
 
-Add the plugin to your project's `opencode.json`:
+Published as [`donice-evaluator`](https://www.npmjs.com/package/donice-evaluator)
+on npm. OpenCode auto-installs the package via Bun — no `npm install`
+or manual file copying needed.
+
+### 1. Add it to `opencode.json`
+
+For a single project, write `opencode.json` at the project root:
 
 ```json
 {
@@ -37,19 +43,57 @@ Add the plugin to your project's `opencode.json`:
 }
 ```
 
-OpenCode auto-installs the package via Bun on next start. The plugin's
-first run writes its slash command stubs into `.opencode/commands/` of
-your project; **restart OpenCode once** so the TUI's `/` autocomplete
-picks them up. After that you're done — no further setup.
+For all projects on the machine, write the same config to
+`~/.config/opencode/opencode.json` instead.
 
-If you'd rather pin to GitHub instead of npm:
+`permission.question = allow` is required so `/donice-create` can use
+OpenCode's question tool to interview you while authoring a target.
+
+### 2. Run OpenCode
+
+```bash
+opencode
+```
+
+On first start, Bun fetches `donice-evaluator` into
+`~/.cache/opencode/node_modules/`. The plugin then seeds
+`.opencode/commands/donice-*.md` in your project. You'll see a one-line
+notice in the terminal:
+
+```
+[donice-evaluator] wrote 13 command file(s) to <project>/.opencode/commands/.
+Restart OpenCode to make them available in the / menu.
+```
+
+### 3. Restart OpenCode once
+
+The TUI scans `.opencode/commands/` at startup, so the `/donice-*`
+entries only appear after a restart. Subsequent starts are instant.
+
+### 4. Author a target
+
+```
+/donice-create     # answer the agent's questions interactively
+/clear             # wipe authoring context (the agent saw rubric content)
+/donice-launch     # reset milestone state and start milestone 1
+```
+
+That's it.
+
+### Pin a specific version (optional)
+
+```json
+{ "plugin": ["donice-evaluator@0.1.0"] }
+```
+
+### Use the GitHub source instead of npm (optional)
 
 ```json
 { "plugin": ["github:Rorical/DoNice"] }
 ```
 
-(Requires the package to be available; see the *Develop locally* section
-below for the layout.)
+Bun resolves the GitHub URL and uses the repo's `package.json`. Useful
+for testing pre-release branches.
 
 ## Quick start
 
